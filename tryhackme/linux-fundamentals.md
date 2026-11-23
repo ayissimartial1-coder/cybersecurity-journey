@@ -63,8 +63,8 @@ ls | grep "keyword"         # filter a directory listing
 
 ## 🔗 Links
 
-- **Room:** [add TryHackMe room URL]
-- **Profile:** [add your TryHackMe profile URL]
+- **Room:** https://tryhackme.com/room/linuxfundamentalspt15vm
+- **Profile:**https://tryhackme.com/p/ayissimartial1
 
 ---
 
