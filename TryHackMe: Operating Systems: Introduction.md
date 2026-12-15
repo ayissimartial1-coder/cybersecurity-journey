@@ -30,6 +30,11 @@ This room covers the core architecture of an operating system: how it coordinate
 * **GUI vs. CLI:** Graphical interfaces offer intuitive visual navigation, while the command line provides speed, precision, scripting, and control over headless servers
 * **OS Categories:** How operating systems are tailored across **Desktop** (Windows, macOS, Ubuntu), **Server** (Ubuntu Server, RHEL, Windows Server), **Mobile** (Android, iOS), **Embedded/IoT** (OpenWrt, FreeRTOS), and **Virtual/Cloud** (Amazon Linux, Alpine Linux) environments
 
-### Hands-On Investigation
+### Hands-On Investigation 1
 * Navigated an **Ubuntu Linux** desktop lab environment
 * Checked OS version and release information via system settings (`About This Computer`) and explored the `Home` directory structure
+
+### Hands-On Investigation 2
+* Navigated an **Ubuntu Linux** environment and checked OS release details via system settings (`About This Computer`)
+* Enumerated `/home` using `ls /home` and `ls -a /home` to identify standard and hidden user directories instead of guessing paths blindly
+* Corroborated the GUI directory count from the terminal using `ls -1 /home | wc -l` for a fast, reproducible check
