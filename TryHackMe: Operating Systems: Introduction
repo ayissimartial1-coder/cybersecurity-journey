@@ -1,0 +1,68 @@
+# TryHackMe: Operating Systems — Room Notes
+
+## Overview
+A foundational walkthrough covering Operating System architecture, privilege separation (`Kernel Space` vs. `User Space`), core OS responsibilities, built-in security controls, interface workflows (`GUI` vs. `CLI`), and real-world OS categories.
+
+---
+
+## 1. Core Architecture & Privilege Separation
+An **Operating System (OS)** acts as the central coordinator between users, software applications, and physical hardware (CPU, RAM, storage, and connected devices).
+
+* **Kernel Space:** The locked-down, privileged core of the OS with unrestricted access to CPU, memory, storage, and hardware components.
+* **User Space:** The restricted execution environment where standard applications run.
+* **System Calls:** Because applications in User Space are blocked from touching hardware directly, they send **system calls** to request the Kernel to perform privileged actions (such as saving a file, playing audio, or opening a network connection) on their behalf.
+* **Security & Stability Impact:** Separating User Space from Kernel Space prevents a faulty application from crashing the entire machine and establishes a critical privilege boundary that limits the reach of compromised user-level apps.
+
+---
+
+## 2. Core Operating System Duties
+
+| Responsibility | What the OS Does | Practical Example |
+| :--- | :--- | :--- |
+| **Process Management** | Creates, schedules, prioritizes, and terminates running programs across CPU time | Running a browser, music player, and terminal concurrently without freezing |
+| **Memory Management** | Allocates RAM to processes, isolates app memory, reclaims freed RAM, and uses virtual memory when RAM is low | Keeping multiple open apps isolated so one cannot overwrite another's memory |
+| **File System Management** | Organizes files into directories and manages paths, permissions, and metadata (name, size, type, timestamps) | Creating folders, saving files, or enforcing read-only permissions |
+| **User Management** | Manages user accounts, authentication, and access boundaries | Logging in with credentials and keeping private files isolated from other users |
+| **Device Management** | Loads drivers and provides a Hardware Abstraction Layer (HAL) | Plugging in a mouse, printer, or external drive with immediate plug-and-play support |
+
+---
+
+## 3. Built-in OS Security Foundations
+Before third-party security tools (antivirus, EDR, or firewalls) are introduced, the OS natively enforces four baseline protections:
+1. **Authentication:** Verifying user identity through passwords, PINs, or biometrics.
+2. **Permissions:** Controlling exactly which users and processes can read, write, or execute specific resources.
+3. **Isolation:** Containing processes in protected memory boundaries and separating User Space from Kernel Space.
+4. **System Protection:** Safeguarding critical OS files and configurations against unauthorized modification.
+
+---
+
+## 4. OS Interfaces: GUI vs. CLI
+* **Graphical User Interface (GUI):** Visual interaction through windows, icons, and menus. Intuitive for general desktop navigation and everyday tasks.
+* **Command-Line Interface (CLI):** Text-based interaction using exact command syntax. Provides higher precision, speed, scripting/automation capabilities, and direct control over headless or remote systems where no GUI exists.
+
+---
+
+## 5. The Operating System Landscape
+
+| OS Category | Primary Use Case | Key Characteristics | Real-World Examples |
+| :--- | :--- | :--- | :--- |
+| **Desktop** | Personal computers, daily work, gaming, content creation | Rich GUI, multitasking, user-focused | Windows 10/11, macOS (Sonoma, Sequoia, Tahoe), Linux (Ubuntu, Debian, Fedora) |
+| **Server** | Web hosting, databases, cloud back-ends, enterprise networks | Often headless (no GUI), high uptime, multi-user, remote access | Ubuntu Server, Debian, RHEL, Windows Server (2016–2025), IBM AIX, Oracle Solaris |
+| **Mobile** | Smartphones and tablets | Touch UI, power-efficient, always connected, app sandboxing | Android (14–16), iOS (17, 18, 26) |
+| **Embedded & IoT** | Routers, smart TVs, appliances, automotive/industrial controls | Tiny footprint, specialized tasks, real-time constraints | OpenWrt, Ubuntu Core, Yocto Project, FreeRTOS, VxWorks, QNX |
+| **Virtual & Cloud** | Cloud instances, lab VMs, containerized microservices | Lightweight, scalable, rapid deployment | Ubuntu LTS, Amazon Linux, Rocky Linux, Alpine Linux, Bottlerocket AWS, Flatcar Linux |
+
+---
+
+## Hands-On Lab Summary
+* Launched and navigated an **Ubuntu Linux** desktop lab environment.
+* Inspected OS version and release metadata via system settings (`About This Computer`).
+* Explored the user `Home` directory structure via the GUI in preparation for command-line navigation.
+
+---
+
+## What's Next (Module Roadmap)
+Building on these architectural fundamentals, the upcoming rooms in the Operating System module focus on hands-on navigation, system enumeration, and task execution across both platforms:
+- **Windows Basics**
+- **Linux CLI Basics**
+- **Windows CLI Basics**
